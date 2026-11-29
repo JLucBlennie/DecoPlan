@@ -2,6 +2,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Gas } from '../lib/dive';
 import { useGazStore } from '../store/useGazStore';
 import { sharedStyles } from '../styles/sharedStyles';
@@ -30,62 +31,64 @@ export default function AddGazForm() {
     };
 
     return (
-        <ScrollView
-            style={styles.scroll}
-            contentContainerStyle={styles.scrollContent}
-            keyboardShouldPersistTaps="handled"
-        >
-            <Text style={sharedStyles.screenTitle}>Ajouter un gaz</Text>
+        <SafeAreaView style={sharedStyles.screenContainer} edges={['top']}>
+            <ScrollView
+                style={styles.scroll}
+                contentContainerStyle={styles.scrollContent}
+                keyboardShouldPersistTaps="handled"
+            >
+                <Text style={sharedStyles.screenTitle}>Ajouter un gaz</Text>
 
-            {/* Nom */}
-            <Text style={sharedStyles.sectionLabel}>Nom</Text>
+                {/* Nom */}
+                <Text style={sharedStyles.sectionLabel}>Nom</Text>
                 <TextInput
-                style={styles.input}
-                placeholder="Ex : Tx21/35"
-                placeholderTextColor={ocean.text.muted}
+                    style={styles.input}
+                    placeholder="Ex : Tx21/35"
+                    placeholderTextColor={ocean.text.muted}
                     value={nom}
                     onChangeText={setNom}
-                autoCapitalize="none"
+                    autoCapitalize="none"
                 />
 
-            {/* O₂ */}
-            <Text style={sharedStyles.sectionLabel}>O₂ (%)</Text>
+                {/* O₂ */}
+                <Text style={sharedStyles.sectionLabel}>O₂ (%)</Text>
                 <TextInput
-                style={styles.input}
-                placeholder="Ex : 21"
-                placeholderTextColor={ocean.text.muted}
+                    style={styles.input}
+                    placeholder="Ex : 21"
+                    placeholderTextColor={ocean.text.muted}
                     value={o2}
                     onChangeText={setO2}
-                keyboardType="numeric"
+                    keyboardType="numeric"
                 />
 
-            {/* He */}
-            <Text style={sharedStyles.sectionLabel}>He (%)</Text>
+                {/* He */}
+                <Text style={sharedStyles.sectionLabel}>He (%)</Text>
                 <TextInput
-                style={styles.input}
-                placeholder="Ex : 35  (0 pour Nitrox ou Air)"
-                placeholderTextColor={ocean.text.muted}
+                    style={styles.input}
+                    placeholder="Ex : 35  (0 pour Nitrox ou Air)"
+                    placeholderTextColor={ocean.text.muted}
                     value={he}
                     onChangeText={setHe}
-                keyboardType="numeric"
+                    keyboardType="numeric"
                 />
 
-            {/* fN2 calculé en lecture seule */}
-            {!isNaN(parseFloat(o2)) && !isNaN(parseFloat(he)) && (
-                <Text style={styles.n2Preview}>
-                    N₂ calculé : {Math.max(0, 100 - parseFloat(o2) - parseFloat(he)).toFixed(0)} %
-                </Text>
-            )}
+                {/* fN2 calculé en lecture seule */}
+                {!isNaN(parseFloat(o2)) && !isNaN(parseFloat(he)) && (
+                    <Text style={styles.n2Preview}>
+                        N₂ calculé : {Math.max(0, 100 - parseFloat(o2) - parseFloat(he)).toFixed(0)} %
+                    </Text>
+                )}
 
-            {/* Erreur */}
-            {err !== '' && <Text style={styles.errorTxt}>{err}</Text>}
+                {/* Erreur */}
+                {err !== '' && <Text style={styles.errorTxt}>{err}</Text>}
 
-            {/* Actions */}
-            <TouchableOpacity style={styles.submitBtn} onPress={handleSubmit}>
-                <MaterialIcons name="add" size={18} color={ocean.bg.deep} />
-                <Text style={styles.submitBtnTxt}>Ajouter le gaz</Text>
-            </TouchableOpacity>
-        </ScrollView>
+                {/* Actions */}
+                <TouchableOpacity style={styles.submitBtn} onPress={handleSubmit}>
+                    <MaterialIcons name="add" size={18} color={ocean.bg.deep} />
+                    <Text style={styles.submitBtnTxt}>Ajouter le gaz</Text>
+                </TouchableOpacity>
+            </ScrollView>
+        </SafeAreaView>
     );
 }
 

@@ -61,11 +61,16 @@ if ($Android) {
 
 # --- Windows (Tauri) -------------------------------------------------------
 if ($Windows) {
-    Invoke-Step "Windows (Tauri)" { npm run desktop:build }
-
     $targetDir = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR }
                  else { Join-Path $ProjectRoot 'src-tauri\target' }
     $bundleDir = Join-Path $targetDir 'release\bundle'
+	Get-ChildItem $bundleDir -Recurse -Include *.exe, *.msi |
+        Where-Object { $_.FullName -match '\\(nsis|msi)\\' } |
+		Remove-Item -recurse -Force
+	Write-Host "Suppression des executable dans $bundleDir"
+
+    Invoke-Step "Windows (Tauri)" { npm run desktop:build }
+
     $dest      = Join-Path $OutputDir 'windows'
     New-Item -ItemType Directory -Force $dest | Out-Null
     Get-ChildItem $bundleDir -Recurse -Include *.exe, *.msi |
@@ -89,18 +94,23 @@ export NVM_DIR="$HOME/.nvm"
 . "$NVM_DIR/nvm.sh"
 . "$HOME/.cargo/env"
 cd PROJECT_DIR
+rm -rf src-tauri/target/release/bundle/deb/*.deb 
+rm -rf src-tauri/target/release/bundle/appimage/*.AppImage 
+rm -rf src-tauri/target/release/bundle/rpm/*.rpm 
 git pull --ff-only
 npm ci
 npm run desktop:build
 mkdir -p "OUT_DIR"
 cp src-tauri/target/release/bundle/deb/*.deb "OUT_DIR"/
 cp src-tauri/target/release/bundle/appimage/*.AppImage "OUT_DIR"/
-cp src-tauri/target/release/decoplan "OUT_DIR"/
+cp src-tauri/target/release/bundle/rpm/*.rpm "OUT_DIR"/
 '@
     $bashScript = $bashScript.Replace('PROJECT_DIR', $WslProjectDir).Replace('OUT_DIR', $wslOut) -replace "`r", ''
 
     Invoke-Step "Linux (WSL, $WslDistro)" { $bashScript | wsl -d $WslDistro -- bash -s }
     Write-Host "Paquets Linux copiés dans $OutputDir\linux"
 }
+
+Set-Location $PSScriptRoot
 
 Write-Host "`nTerminé." -ForegroundColor Green

@@ -7,6 +7,7 @@ import {
 } from 'react-native';
 import uuid from 'react-native-uuid';
 
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Gas, Segment } from '../lib/dive';
 import { useGazStore } from '../store/useGazStore';
 import { usePlongeeStore } from '../store/usePlongeeStore';
@@ -89,92 +90,94 @@ export default function AddPlongeeForm() {
 
   // ── Rendu ──────────────────────────────────────────────────────────────────
   return (
-    <ScrollView
-      style={styles.scroll}
-      contentContainerStyle={styles.scrollContent}
-      keyboardShouldPersistTaps="handled"
-    >
+    <SafeAreaView style={sharedStyles.screenContainer} edges={['top']}>
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+      >
 
-      {/* Nom */}
-      <Text style={sharedStyles.sectionLabel}>Nom de la plongée</Text>
-      <TextInput
-        style={styles.input}
-        value={nom}
-        onChangeText={setNom}
-        placeholder="Ex : Tombant de Marseille"
-        placeholderTextColor={ocean.text.muted}
-        autoCapitalize="sentences"
-      />
+        {/* Nom */}
+        <Text style={sharedStyles.sectionLabel}>Nom de la plongée</Text>
+        <TextInput
+          style={styles.input}
+          value={nom}
+          onChangeText={setNom}
+          placeholder="Ex : Tombant de Marseille"
+          placeholderTextColor={ocean.text.muted}
+          autoCapitalize="sentences"
+        />
 
-      {/* Sélection des gaz */}
-      <View style={styles.gazLists}>
+        {/* Sélection des gaz */}
+        <View style={styles.gazLists}>
 
-        <View style={styles.gazListSection}>
-          <View style={styles.gazListHeader}>
-            <Text style={styles.gazListTitle}>Gaz fond</Text>
-            {gazFond.length > 0 && (
-              <View style={styles.gazCount}>
-                <Text style={styles.gazCountTxt}>{gazFond.length}</Text>
-              </View>
-            )}
+          <View style={styles.gazListSection}>
+            <View style={styles.gazListHeader}>
+              <Text style={styles.gazListTitle}>Gaz fond</Text>
+              {gazFond.length > 0 && (
+                <View style={styles.gazCount}>
+                  <Text style={styles.gazCountTxt}>{gazFond.length}</Text>
+                </View>
+              )}
+            </View>
+            {gazList.length === 0
+              ? <Text style={styles.emptyGaz}>Aucun gaz configuré</Text>
+              : gazList.map(g => renderGazItem(g, gazFond, setGazFond))
+            }
           </View>
-          {gazList.length === 0
-            ? <Text style={styles.emptyGaz}>Aucun gaz configuré</Text>
-            : gazList.map(g => renderGazItem(g, gazFond, setGazFond))
-          }
+
+          <View style={styles.gazListDivider} />
+
+          <View style={styles.gazListSection}>
+            <View style={styles.gazListHeader}>
+              <Text style={styles.gazListTitle}>Gaz déco</Text>
+              {gazDeco.length > 0 && (
+                <View style={[styles.gazCount, styles.gazCountDeco]}>
+                  <Text style={[styles.gazCountTxt, styles.gazCountTxtDeco]}>{gazDeco.length}</Text>
+                </View>
+              )}
+            </View>
+            {gazList.length === 0
+              ? <Text style={styles.emptyGaz}>Aucun gaz configuré</Text>
+              : gazList.map(g => renderGazItem(g, gazDeco, setGazDeco))
+            }
+          </View>
+
         </View>
 
-        <View style={styles.gazListDivider} />
+        <CcrDiluentPicker gazFond={gazFond} diluentName={ccrDiluentName} onChange={setCcrDiluentName} />
+        <CcrDiluentAdvice diluentName={ccrDiluentName} gazFond={gazFond} segments={segments} />
+        <CcrBailoutGasPicker
+          diluentName={ccrDiluentName}
+          gazList={gazList}
+          selected={gazBailout}
+          onChange={setGazBailout}
+          gazDeco={gazDeco}
+        />
+        <CcrBailoutWarning
+          diluentName={ccrDiluentName}
+          bailoutGases={gazBailout.length > 0 ? gazBailout : gazDeco}
+          segments={segments}
+        />
 
-        <View style={styles.gazListSection}>
-          <View style={styles.gazListHeader}>
-            <Text style={styles.gazListTitle}>Gaz déco</Text>
-            {gazDeco.length > 0 && (
-              <View style={[styles.gazCount, styles.gazCountDeco]}>
-                <Text style={[styles.gazCountTxt, styles.gazCountTxtDeco]}>{gazDeco.length}</Text>
-              </View>
-            )}
-          </View>
-          {gazList.length === 0
-            ? <Text style={styles.emptyGaz}>Aucun gaz configuré</Text>
-            : gazList.map(g => renderGazItem(g, gazDeco, setGazDeco))
-          }
-        </View>
+        {/* Profil */}
+        <Text style={[sharedStyles.sectionLabel, { marginTop: spacing.md }]}>
+          Profil de plongée
+        </Text>
+        <PlongeeProfileGraph
+          segments={segments}
+          gazFondList={gazFond}
+          onSegmentsChange={setSegments}
+        />
 
-      </View>
+        {/* Valider */}
+        <TouchableOpacity style={styles.submitBtn} onPress={handleSubmit}>
+          <MaterialIcons name="add" size={18} color={ocean.bg.deep} />
+          <Text style={styles.submitBtnTxt}>Créer la plongée</Text>
+        </TouchableOpacity>
 
-      <CcrDiluentPicker gazFond={gazFond} diluentName={ccrDiluentName} onChange={setCcrDiluentName} />
-      <CcrDiluentAdvice diluentName={ccrDiluentName} gazFond={gazFond} segments={segments} />
-      <CcrBailoutGasPicker
-        diluentName={ccrDiluentName}
-        gazList={gazList}
-        selected={gazBailout}
-        onChange={setGazBailout}
-        gazDeco={gazDeco}
-      />
-      <CcrBailoutWarning
-        diluentName={ccrDiluentName}
-        bailoutGases={gazBailout.length > 0 ? gazBailout : gazDeco}
-        segments={segments}
-      />
-
-      {/* Profil */}
-      <Text style={[sharedStyles.sectionLabel, { marginTop: spacing.md }]}>
-        Profil de plongée
-      </Text>
-      <PlongeeProfileGraph
-        segments={segments}
-        gazFondList={gazFond}
-        onSegmentsChange={setSegments}
-      />
-
-      {/* Valider */}
-      <TouchableOpacity style={styles.submitBtn} onPress={handleSubmit}>
-        <MaterialIcons name="add" size={18} color={ocean.bg.deep} />
-        <Text style={styles.submitBtnTxt}>Créer la plongée</Text>
-      </TouchableOpacity>
-
-    </ScrollView>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
