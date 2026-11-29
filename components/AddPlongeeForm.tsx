@@ -90,7 +90,7 @@ export default function AddPlongeeForm() {
 
   // ── Rendu ──────────────────────────────────────────────────────────────────
   return (
-    <SafeAreaView style={sharedStyles.screenContainer} edges={['top']}>
+    <SafeAreaView style={sharedStyles.screenContainer} edges={['top', 'bottom']}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
