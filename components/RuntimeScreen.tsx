@@ -142,7 +142,7 @@ export default function RuntimeScreen() {
   }
   // ── Rendu ──────────────────────────────────────────────────────────────────
   return (
-    <SafeAreaView style={sharedStyles.screenContainer} edges={['top']}>
+    <SafeAreaView style={sharedStyles.screenContainer} edges={['bottom']}>
       {/* Tout l'écran défile d'un bloc : sur une fenêtre basse, le tableau et les gaz restent atteignables. */}
       <ScrollView
         style={styles.screenScroll}

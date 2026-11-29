@@ -87,7 +87,7 @@ export default function PedagogicalSetupScreen() {
   }, [mode, simulated, defaultGfLow, defaultGfHigh, descentRateMMin, ascentRateMMin, ascentRateBetweenStopsMMin, ccrSettings]);
 
   return (
-    <SafeAreaView style={sharedStyles.screenContainer} edges={['top']}>
+    <SafeAreaView style={sharedStyles.screenContainer} edges={['bottom']}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
         <Text style={sharedStyles.screenTitle}>Mode pédagogique</Text>
         <SegmentedToggle value={mode} options={MODES} onChange={setMode} />

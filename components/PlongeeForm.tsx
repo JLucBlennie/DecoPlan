@@ -11,6 +11,7 @@ import { useGazStore } from '../store/useGazStore';
 import { usePlongeeStore } from '../store/usePlongeeStore';
 import { sharedStyles } from '../styles/sharedStyles';
 import { fontSize, ocean, radius, spacing } from '../styles/theme';
+import { useBottomInsetPadding } from '../hooks/useBottomInsetPadding';
 import CcrBailoutGasPicker from './CcrBailoutGasPicker';
 import CcrBailoutWarning from './CcrBailoutWarning';
 import CcrDiluentAdvice from './CcrDiluentAdvice';
@@ -26,6 +27,7 @@ type PlongeeFormProps = {
 };
 
 export default function PlongeeForm({ plongee }: PlongeeFormProps) {
+  const bottomPadding = useBottomInsetPadding(spacing.xxl);
   const router = useRouter();
   const { gazList } = useGazStore();
   const { updatePlongee } = usePlongeeStore();
@@ -107,7 +109,7 @@ export default function PlongeeForm({ plongee }: PlongeeFormProps) {
   return (
     <ScrollView
       style={styles.scroll}
-      contentContainerStyle={styles.scrollContent}
+      contentContainerStyle={[styles.scrollContent, bottomPadding]}
       keyboardShouldPersistTaps="handled"
     >
 

@@ -80,7 +80,7 @@ export default function PreferencesScreen() {
     };
 
     return (
-        <SafeAreaView style={sharedStyles.screenContainer} edges={['top', 'bottom']}>
+        <SafeAreaView style={sharedStyles.screenContainer} edges={['bottom']}>
             <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
 
                 {/* ── Gradient Factors ──────────────────────────────────────────────── */}
