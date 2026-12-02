@@ -6,12 +6,14 @@ import { Gas } from '../lib/dive/gas';
 import { useGazStore } from '../store/useGazStore';
 import { sharedStyles } from '../styles/sharedStyles';
 import { fontSize, ocean, radius, spacing } from '../styles/theme';
+import { useBottomInsetPadding } from '../hooks/useBottomInsetPadding';
 
 type GazFormProps = {
     gaz: Gas;
 };
 
 export default function GazForm({ gaz }: GazFormProps) {
+    const bottomPadding = useBottomInsetPadding(spacing.xxl);
     const { updateGaz } = useGazStore();
 
     const [nom, setNom] = useState(gaz ? gaz.name : '');
@@ -41,7 +43,7 @@ export default function GazForm({ gaz }: GazFormProps) {
     return (
         <ScrollView
             style={styles.scroll}
-            contentContainerStyle={styles.scrollContent}
+            contentContainerStyle={[styles.scrollContent, bottomPadding]}
             keyboardShouldPersistTaps="handled"
         >
             <Text style={sharedStyles.screenTitle}>Modifier le gaz</Text>

@@ -68,7 +68,7 @@ export default function OptimizerScreen() {
   };
 
   return (
-    <SafeAreaView style={sharedStyles.screenContainer} edges={['top']}>
+    <SafeAreaView style={sharedStyles.screenContainer} edges={['bottom']}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Text style={sharedStyles.screenTitle}>Optimiser une plongée</Text>
         <Text style={styles.intro}>

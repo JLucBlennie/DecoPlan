@@ -30,7 +30,7 @@ export default function GestionGaz() {
     );
 
     return (
-        <SafeAreaView style={sharedStyles.screenContainer} edges={['top']}>
+        <SafeAreaView style={sharedStyles.screenContainer} edges={['bottom']}>
             <View style={sharedStyles.screenContent}>
 
                 <View style={styles.header}>

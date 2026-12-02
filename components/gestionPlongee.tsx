@@ -91,7 +91,7 @@ export default function GestionPlongee() {
   );
 
   return (
-    <SafeAreaView style={sharedStyles.screenContainer} edges={['top']}>
+    <SafeAreaView style={sharedStyles.screenContainer} edges={['bottom']}>
       <View style={sharedStyles.screenContent}>
 
         <View style={styles.header}>
