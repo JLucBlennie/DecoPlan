@@ -42,7 +42,8 @@ export default function NumberStepper({ label, value, min, max, step = 1, unit, 
                     keyboardType="numeric"
                     selectTextOnFocus
                 />
-                {unit && <Text style={styles.unit}>{unit}</Text>}
+                {/* Largeur fixe, même sans unité : les boutons et champs restent alignés d'une ligne à l'autre. */}
+                <Text style={styles.unit} numberOfLines={1}>{unit}</Text>
                 <TouchableOpacity style={styles.btn} onPress={() => onChange(clamp(value + step))} accessibilityLabel={`${label} plus`}>
                     <Text style={styles.btnTxt}>+</Text>
                 </TouchableOpacity>
@@ -61,8 +62,8 @@ const styles = StyleSheet.create({
     },
     btnTxt: { fontSize: fontSize.md, color: ocean.text.primary },
     input: {
-        minWidth: 54, textAlign: 'center', fontSize: fontSize.sm, color: ocean.text.primary,
+        width: 64, textAlign: 'center', fontSize: fontSize.sm, color: ocean.text.primary,
         borderBottomWidth: 1, borderBottomColor: ocean.border.subtle, paddingVertical: 2,
     },
-    unit: { fontSize: fontSize.xs, color: ocean.text.muted },
+    unit: { width: 28, fontSize: fontSize.xs, color: ocean.text.muted },
 });

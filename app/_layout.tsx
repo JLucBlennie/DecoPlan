@@ -44,6 +44,9 @@ export default function RootLayout() {
         <Stack.Screen name="add-gaz" options={{ ...modal, title: 'Nouveau gaz' }} />
         <Stack.Screen name="edit-gaz" options={{ ...modal, title: 'Modifier le gaz' }} />
 
+        {/* Gas Blender : gonflage avec les gaz du club */}
+        <Stack.Screen name="blender" options={{ title: 'Gas Blender' }} />
+
         {/* Plongées */}
         <Stack.Screen name="gestion-plongee" options={{ title: 'Plongées' }} />
         <Stack.Screen name="add-plongee" options={{ ...modal, title: 'Nouvelle plongée' }} />

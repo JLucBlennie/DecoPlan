@@ -7,6 +7,7 @@ import React from 'react';
 import {
   Image,
   Pressable,
+  ScrollView,
   StatusBar,
   StyleSheet,
   Text,
@@ -33,6 +34,7 @@ type MenuItem = {
 // ─── Icônes ───────────────────────────────────────────────────────────────────
 
 const GazIcon = () => <MaterialCommunityIcons name="diving-scuba-tank" size={22} color={ocean.accent.blue} />;
+const BlenderIcon = () => <MaterialCommunityIcons name="flask-outline" size={22} color={ocean.accent.amber} />;
 const DiveIcon = () => <MaterialIcons name="scuba-diving" size={22} color={ocean.accent.teal} />;
 const RuntimeIcon = () => <MaterialIcons name="play-circle-outline" size={22} color={ocean.accent.green} />;
 const PedagogicalIcon = () => <MaterialIcons name="school" size={22} color={ocean.accent.blue} />;
@@ -48,6 +50,14 @@ const MENU_ITEMS: MenuItem[] = [
     sublabel: 'Nitrox, Trimix, Air…',
     icon: <GazIcon />,
     iconBg: ocean.soft.blue,
+    variant: 'default',
+  },
+  {
+    key: ROUTES.BLENDER,
+    label: 'Gas Blender',
+    sublabel: 'Gonflage avec les gaz du club',
+    icon: <BlenderIcon />,
+    iconBg: ocean.soft.amber,
     variant: 'default',
   },
   {
@@ -163,7 +173,7 @@ export default function MenuPrincipal() {
       </View>
 
       {/* Section principale */}
-      <View style={styles.section}>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.section}>
         <Text style={styles.sectionLabel}>NAVIGATION</Text>
 
         {MENU_ITEMS.map((item) => (
@@ -173,7 +183,7 @@ export default function MenuPrincipal() {
             onPress={() => router.push(item.key)}
           />
         ))}
-      </View>
+      </ScrollView>
 
       {/* Bouton About discret en bas */}
       <Pressable
@@ -247,8 +257,10 @@ const styles = StyleSheet.create({
   },
 
   // Section
-  section: {
+  scroll: {
     flex: 1,
+  },
+  section: {
     gap: spacing.sm,
   },
   sectionLabel: {
