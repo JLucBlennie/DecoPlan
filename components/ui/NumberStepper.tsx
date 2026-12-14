@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     },
     btnTxt: { fontSize: fontSize.md, color: ocean.text.primary },
     input: {
-        minWidth: 54, textAlign: 'center', fontSize: fontSize.sm, color: ocean.text.primary,
+        width: 64, textAlign: 'center', fontSize: fontSize.sm, color: ocean.text.primary,
         borderBottomWidth: 1, borderBottomColor: ocean.border.subtle, paddingVertical: 2,
     },
     unit: { fontSize: fontSize.xs, color: ocean.text.muted },
