@@ -5,7 +5,7 @@ import { computeBlend } from './computeBlend';
 import { addScaled, amountsOf, fractions, mixOf, pressureOf, total } from './moles';
 import type { BlendRequest, BlendResult, BlendStep, SourceTank } from './types';
 
-const station = { maxO2: 0.4, maxPressureBar: 225 };
+const station = { minO2: 0.22, maxO2: 0.4, maxPressureBar: 225 };
 const tank = (fO2: number, fHe: number, pressureBar: number, volumeL = 12) =>
   ({ mix: { fO2, fHe }, pressureBar, volumeL });
 const source = (id: string, fO2: number, fHe: number, pressureBar: number, volumeL = 50, booster = false): SourceTank =>
@@ -31,7 +31,7 @@ function check(req: BlendRequest) {
       continue;
     }
     const mix = s.kind === 'station' ? { fO2: s.stationO2, fHe: 0 } : req.sources.find(x => x.id === s.sourceId)!.mix;
-    if (s.kind === 'station') assert.ok(s.stationO2 >= 0.2099 && s.stationO2 <= req.station!.maxO2 + 1e-4);
+    if (s.kind === 'station') assert.ok(s.stationO2 >= req.station!.minO2 - 1e-4 && s.stationO2 <= req.station!.maxO2 + 1e-4);
     gas = addScaled(gas, fractions(mix), s.litres);
   }
   near(pressureOf(gas, V, req.realGas), req.targetPressureBar);
@@ -50,7 +50,7 @@ test('purge minimale quand le bloc est trop riche', () => {
   const req = request({ start: tank(0.4, 0, 100), targetMix: { fO2: 0.28, fHe: 0 } });
   const [drain] = steps(computeBlend(req));
   assert.equal(drain.kind, 'drain');
-  near(drain.toBar, 81);
+  near(drain.toBar, 73.3);
   check(req);
 });
 
@@ -122,6 +122,34 @@ test('mélange le plus proche : la pression voulue est bien atteinte en gaz rée
   const r = computeBlend({ ...fromBuffer(50), realGas: true, sources: [source('TX18/12', 0.18, 0.12, 200)] });
   assert.ok(!r.feasible);
   near(r.closest!.steps.at(-1)!.toBar, 220, 0.5);
+});
+
+test('l\'ordre des tampons saisis ne change pas la recette', () => {
+  const a = source('A', 0.18, 0.5, 200), b = source('B', 0.21, 0.35, 200);
+  const base = { start: tank(0.18, 0.45, 40), targetMix: { fO2: 0.21, fHe: 0.35 } };
+  const rounded = (r: BlendResult) => JSON.parse(JSON.stringify(r), (_, v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v));
+  assert.deepEqual(rounded(computeBlend(request({ ...base, sources: [a, b] }))), rounded(computeBlend(request({ ...base, sources: [b, a] }))));
+});
+
+test('le compresseur passe avant le tampon et l\'He pur si la station suffit', () => {
+  const req = request({ sources: [source('TX', 0.4, 0, 200), source('O2', 1, 0, 200)] });
+  const list = steps(computeBlend(req));
+  assert.deepEqual(list.map(s => s.kind), ['station']);
+});
+
+test('un tampon est préféré à l\'He pur', () => {
+  const req = request({
+    start: tank(0.18, 0.45, 40), targetMix: { fO2: 0.21, fHe: 0.35 },
+    sources: [source('He', 0, 1, 200), source('TX18/50', 0.18, 0.5, 200)],
+  });
+  const list = steps(computeBlend(req));
+  assert.ok(!list.some(s => s.kind === 'source' && s.sourceId === 'He'));
+});
+
+test('la station ne descend jamais sous son minimum (pas d\'air à 21 %)', () => {
+  const req = request({ start: tank(0.21, 0, 50), targetMix: { fO2: 0.215, fHe: 0 } });
+  const r = computeBlend(req);
+  if (r.feasible) r.steps.forEach(s => s.kind === 'station' && assert.ok(s.stationO2 >= 0.2199));
 });
 
 test('saisie invalide', () => {
