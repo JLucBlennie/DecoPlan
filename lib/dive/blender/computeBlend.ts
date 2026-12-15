@@ -10,7 +10,9 @@ function validate(req: BlendRequest): string | null {
   if (req.targetMix.fO2 <= 0) return "Le mélange voulu doit contenir de l'O₂.";
   if (tanks.some(t => !(t.volumeL > 0) || !(t.pressureBar >= 0))) return 'Chaque bloc doit avoir un volume et une pression.';
   if (!(req.targetPressureBar > 0)) return 'La pression voulue doit être positive.';
-  if (req.station && req.station.maxO2 < 0.21) return 'La station doit pouvoir délivrer au moins 21 % d\'O₂.';
+  if (req.station && !(req.station.minO2 >= 0.21 && req.station.minO2 <= req.station.maxO2)) {
+    return 'Le taux d\'O₂ de la station doit aller de 21 % ou plus jusqu\'à son maximum.';
+  }
   return null;
 }
 

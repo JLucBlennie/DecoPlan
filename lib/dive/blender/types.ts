@@ -20,8 +20,9 @@ export interface SourceTank extends Cylinder {
   boosterMinInletBar: number;
 }
 
-/** Station Nitrox : taux d'O₂ réglable entre l'air et son maximum. */
+/** Station Nitrox : taux d'O₂ réglable entre son minimum (souvent 22 %) et son maximum. */
 export interface NitroxStation {
+  minO2: number;
   maxO2: number;
   maxPressureBar: number;
 }

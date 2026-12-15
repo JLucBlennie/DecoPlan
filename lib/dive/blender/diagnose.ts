@@ -18,7 +18,7 @@ export function diagnose(req: BlendRequest): string[] {
   }
 
   const gases: Mix[] = req.sources.map(s => s.mix);
-  if (req.station) gases.push({ fO2: req.station.maxO2, fHe: 0 });
+  if (req.station) gases.push({ fO2: req.station.minO2, fHe: 0 }, { fO2: req.station.maxO2, fHe: 0 });
   const reasons: string[] = [];
   const maxHe = Math.max(0, ...gases.map(g => g.fHe));
   const maxO2 = Math.max(0, ...gases.map(g => g.fO2));

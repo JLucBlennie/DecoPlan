@@ -21,6 +21,7 @@ export interface BlenderForm {
     start: CylinderForm;
     target: { o2: number; he: number; pressureBar: number };
     stationEnabled: boolean;
+    stationMinO2: number;
     stationMaxO2: number;
     stationMaxBar: number;
     sources: SourceForm[];
@@ -31,6 +32,7 @@ export const DEFAULT_BLENDER_FORM: BlenderForm = {
     start: { volumeL: 12, pressureBar: 50, o2: 21, he: 0 },
     target: { o2: 32, he: 0, pressureBar: 220 },
     stationEnabled: true,
+    stationMinO2: 22,
     stationMaxO2: 40,
     stationMaxBar: 225,
     sources: [],
@@ -48,6 +50,7 @@ const formOf = (s: BlenderStore): BlenderForm => ({
     start: s.start,
     target: s.target,
     stationEnabled: s.stationEnabled,
+    stationMinO2: s.stationMinO2,
     stationMaxO2: s.stationMaxO2,
     stationMaxBar: s.stationMaxBar,
     sources: s.sources,

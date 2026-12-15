@@ -15,7 +15,7 @@ export function toBlendRequest(form: BlenderForm): BlendRequest {
             booster: s.booster, boosterMinInletBar: s.boosterMinInletBar,
         })),
         station: form.stationEnabled
-            ? { maxO2: form.stationMaxO2 / 100, maxPressureBar: form.stationMaxBar }
+            ? { minO2: form.stationMinO2 / 100, maxO2: form.stationMaxO2 / 100, maxPressureBar: form.stationMaxBar }
             : null,
         realGas: form.realGas,
     };

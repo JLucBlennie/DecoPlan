@@ -18,7 +18,7 @@ const PRESETS = [
 ];
 
 export default function SourcesSection() {
-    const { stationEnabled, stationMaxO2, stationMaxBar, sources, update } = useBlenderStore();
+    const { stationEnabled, stationMinO2, stationMaxO2, stationMaxBar, sources, update } = useBlenderStore();
 
     const add = (preset: typeof PRESETS[number]) => update({
         sources: [...sources, {
@@ -36,7 +36,9 @@ export default function SourcesSection() {
                 <SwitchRow label="Disponible" value={stationEnabled} onChange={v => update({ stationEnabled: v })} />
                 {stationEnabled && (
                     <>
-                        <NumberStepper label="O₂ maximum" unit="%" min={22} max={50} value={stationMaxO2}
+                        <NumberStepper label="O₂ minimum" unit="%" min={21} max={stationMaxO2} value={stationMinO2}
+                            onChange={v => update({ stationMinO2: v })} />
+                        <NumberStepper label="O₂ maximum" unit="%" min={stationMinO2} max={50} value={stationMaxO2}
                             onChange={v => update({ stationMaxO2: v })} />
                         <NumberStepper label="Pression de gonflage max" unit="bar" step={5} min={150} max={350}
                             value={stationMaxBar} onChange={v => update({ stationMaxBar: v })} />
