@@ -13,10 +13,11 @@ function* orders(inputs: Input[], prefix: Input[] = []): Generator<Input[]> {
   }
 }
 
-/** Sans purge d'abord, puis le moins de gaz pur, puis le moins d'étapes. */
+/** Sans purge d'abord, puis le moins de gaz pur, puis le moins de tampon (donc le plus de compresseur), puis le moins d'étapes. */
 function compare(a: Recipe, b: Recipe): number {
   return Math.round(a.drainBar) - Math.round(b.drainBar)
     || Math.round(a.pureLitres / 10) - Math.round(b.pureLitres / 10)
+    || Math.round(a.bufferLitres / 10) - Math.round(b.bufferLitres / 10)
     || a.steps.length - b.steps.length;
 }
 

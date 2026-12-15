@@ -11,6 +11,8 @@ export interface Recipe {
   drainBar: number;
   /** Litres d'O₂ ou d'He pur consommés. */
   pureLitres: number;
+  /** Litres pris dans des blocs tampons (mélanges non purs). */
+  bufferLitres: number;
   finalMix: Mix;
 }
 
@@ -24,10 +26,10 @@ export interface Options {
 const isPure = (mix: Mix) => mix.fO2 > 0.985 || mix.fHe > 0.985;
 const PRESSURE_TOLERANCE = 0.3;
 
-/** Gaz apportés par une entrée : la station est la combinaison de l'air et de son taux maximal. */
+/** Gaz apportés par une entrée : la station est la combinaison de ses taux minimal et maximal. */
 function componentsOf(input: Input, req: BlendRequest): Amounts[] {
   if (input.type === 'source') return [fractions(input.source.mix)];
-  return [fractions({ fO2: 0.21, fHe: 0 }), fractions({ fO2: req.station!.maxO2, fHe: 0 })];
+  return [fractions({ fO2: req.station!.minO2, fHe: 0 }), fractions({ fO2: req.station!.maxO2, fHe: 0 })];
 }
 
 /** Pression maximale du bloc à la fin d'une étape de transfert, en quantité de gaz. */
@@ -107,8 +109,9 @@ function solveAmounts(
   cost[0] = -1000;
   let col = 1;
   order.forEach((input, i) => comps[i].forEach(() => {
-    const pure = input.type === 'source' && isPure(input.source.mix);
-    cost[col++] = (pure ? 1 : 0.001) / total(n1);
+    // Le compresseur coûte le moins, puis les tampons, puis l'O₂ / l'He purs.
+    const unit = input.type === 'station' ? 0.0001 : isPure(input.source.mix) ? 1 : 0.01;
+    cost[col++] = unit / total(n1);
   }));
   for (let j = size - slacks; j < size; j++) cost[j] = 1e5 / total(n1);
   return solveLp(cost, constraints);
@@ -134,6 +137,7 @@ function replay(order: Input[], req: BlendRequest, x: number[], opts: Options): 
 
   let col = 1;
   let pureLitres = 0;
+  let bufferLitres = 0;
   for (const input of order) {
     const comps = componentsOf(input, req);
     const amounts = comps.map(() => Math.max(0, x[col++]));
@@ -154,11 +158,12 @@ function replay(order: Input[], req: BlendRequest, x: number[], opts: Options): 
       const limit = s.booster ? s.boosterMinInletBar : toBar;
       if (!opts.ignorePressures && sourceAfterBar < limit - PRESSURE_TOLERANCE) return null;
       if (isPure(s.mix)) pureLitres += added;
+      else bufferLitres += added;
       steps.push({ kind: 'source', sourceId: s.id, label: s.label, booster: s.booster, fromBar: bar, toBar, litres: added, sourceAfterBar });
     }
     bar = toBar;
   }
-  return { steps, drainBar, pureLitres, finalMix: mixOf(tank) };
+  return { steps, drainBar, pureLitres, bufferLitres, finalMix: mixOf(tank) };
 }
 
 export function solveOrder(order: Input[], req: BlendRequest, opts: Options = {}): Recipe | null {

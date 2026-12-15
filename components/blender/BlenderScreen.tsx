@@ -17,13 +17,13 @@ import SwitchRow from './SwitchRow';
 
 export default function BlenderScreen() {
     const form = useBlenderStore();
-    const { load, update, start, target, realGas, stationEnabled, stationMaxO2, stationMaxBar, sources } = form;
+    const { load, update, start, target, realGas, stationEnabled, stationMinO2, stationMaxO2, stationMaxBar, sources } = form;
 
     useEffect(() => { load(); }, [load]);
 
     const request = useMemo(
         () => toBlendRequest(form),
-        [start, target, realGas, stationEnabled, stationMaxO2, stationMaxBar, sources],
+        [start, target, realGas, stationEnabled, stationMinO2, stationMaxO2, stationMaxBar, sources],
     );
     const result = useMemo(() => computeBlend(request), [request]);
     const patchTarget = (p: Partial<typeof target>) => update({ target: { ...target, ...p } });
