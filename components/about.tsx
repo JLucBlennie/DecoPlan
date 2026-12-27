@@ -1,26 +1,28 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import appJson from '../app.json';
+import pkg from '../package.json';
 import { fontSize, ocean, radius, spacing } from '../styles/theme';
+import AboutCredits from './AboutCredits';
 
 export default function AboutScreen() {
 
   return (
-    <View style={styles.screen}>
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <View style={styles.header}>
         <View style={styles.logoWrap}>
           <Image source={require('../assets/icon.png')} style={styles.logo} />
         </View>
         <View style={styles.headerTexts}>
           <Text style={styles.appName}>{appJson.expo.name}</Text>
-          <Text style={styles.appVersion}>by JLuc · v{appJson.expo.version}</Text>
-          <Text style={styles.text}>({appJson.expo.name}) est basé sur les travaux de l'équipe de MV-Plan et de github.com/nyxtom/dive</Text>
+          <Text style={styles.appVersion}>by JLuc · v{pkg.version}</Text>
         </View>
       </View>
       <View style={styles.disclaimer}>
         <Text style={styles.disclaimerText}>{appJson.expo.name} est un outil pédagogique pour l'apprentissage des GF sur l'algorithme de Bühlmann ZHL16-C</Text>
         <Text style={styles.disclaimerText}>ATTENTION !!! Il ne faut pas considérer que les runtimes générés sont qualifés pour plonger</Text>
       </View>
-    </View>
+      <AboutCredits />
+    </ScrollView>
   );
 }
 
@@ -30,9 +32,11 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: ocean.bg.deep,
     paddingHorizontal: spacing.lg,
+    alignSelf: 'stretch',
+  },
+  content: {
     paddingTop: spacing.xl,
     paddingBottom: spacing.lg,
-    alignSelf: 'stretch',
   },
   // Header
   header: {
@@ -104,13 +108,6 @@ const styles = StyleSheet.create({
     fontSize: fontSize.xs,
     color: ocean.accent.amber,
     textAlign: 'center',
-  },
-  text: {
-    fontSize: fontSize.xs,
-    color: ocean.text.muted,
-    fontWeight: '600',
-    letterSpacing: 0.1,
-    marginBottom: spacing.xs,
   },
   logo: {
     width: 48,
