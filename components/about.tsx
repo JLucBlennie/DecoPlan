@@ -14,12 +14,12 @@ export default function AboutScreen() {
         </View>
         <View style={styles.headerTexts}>
           <Text style={styles.appName}>{appJson.expo.name}</Text>
-          <Text style={styles.appVersion}>by JLuc · v{pkg.version}</Text>
+          <Text style={styles.appVersion}>by Trucs2JLuc · v{pkg.version}</Text>
         </View>
       </View>
       <View style={styles.disclaimer}>
         <Text style={styles.disclaimerText}>{appJson.expo.name} est un outil pédagogique pour l'apprentissage des GF sur l'algorithme de Bühlmann ZHL16-C</Text>
-        <Text style={styles.disclaimerText}>ATTENTION !!! Il ne faut pas considérer que les runtimes générés sont qualifés pour plonger</Text>
+        <Text style={styles.disclaimerText}>ATTENTION !!! Il ne faut pas considérer que les runtimes générés sont qualifiés pour plonger</Text>
       </View>
       <AboutCredits />
     </ScrollView>
