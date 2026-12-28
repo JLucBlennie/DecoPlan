@@ -168,7 +168,7 @@ export default function MenuPrincipal() {
         </View>
         <View style={styles.headerTexts}>
           <Text style={styles.appName}>{appJson.expo.name}</Text>
-          <Text style={styles.appVersion}>by JLuc · v{pkg.version}</Text>
+          <Text style={styles.appVersion}>by Trucs2JLuc · v{pkg.version}</Text>
         </View>
       </View>
 

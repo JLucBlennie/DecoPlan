@@ -35,6 +35,7 @@
     "react": "19.3.0",
     "typescript": "~6.0.3"
   },
+  "license": "MIT",
   "main": "expo-router/entry",
   "name": "decoplan",
   "private": true,
