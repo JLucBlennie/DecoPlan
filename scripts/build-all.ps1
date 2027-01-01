@@ -3,6 +3,7 @@
     .\scripts\build-all.ps1 -All
     .\scripts\build-all.ps1 -Android -Windows
     .\scripts\build-all.ps1 -Linux
+    .\scripts\build-all.ps1 -Windows -Linux -Publish
     .\scripts\build-all.ps1 -Android -AndroidProfile preview -NoWait
 #>
 [CmdletBinding()]
@@ -11,6 +12,7 @@ param(
     [switch]$Android,
     [switch]$Windows,
     [switch]$Linux,
+    [switch]$Publish,        # release GitHub des installeurs Windows et Linux
     [string]$AndroidProfile = 'apk-release',
     [switch]$NoWait,                         # EAS : ne pas attendre la fin du build cloud
     [switch]$Store,          # AAB pour le Play Store
@@ -109,6 +111,11 @@ cp src-tauri/target/release/bundle/rpm/*.rpm "OUT_DIR"/
 
     Invoke-Step "Linux (WSL, $WslDistro)" { $bashScript | wsl -d $WslDistro -- bash -s }
     Write-Host "Paquets Linux copiés dans $OutputDir\linux"
+}
+
+# --- Publication (release GitHub) -------------------------------------------
+if ($Publish) {
+    & (Join-Path $PSScriptRoot 'publish-release.ps1') -OutputDir $OutputDir
 }
 
 Set-Location $PSScriptRoot
