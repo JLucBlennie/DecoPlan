@@ -106,6 +106,7 @@ mkdir -p "OUT_DIR"
 cp src-tauri/target/release/bundle/deb/*.deb "OUT_DIR"/
 cp src-tauri/target/release/bundle/appimage/*.AppImage "OUT_DIR"/
 cp src-tauri/target/release/bundle/rpm/*.rpm "OUT_DIR"/
+# fin : PowerShell ajoute un CRLF ici, sans effet sur un commentaire
 '@
     $bashScript = $bashScript.Replace('PROJECT_DIR', $WslProjectDir).Replace('OUT_DIR', $wslOut) -replace "`r", ''
 
